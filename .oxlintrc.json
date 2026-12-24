@@ -3,6 +3,36 @@
   "plugins": ["react", "typescript", "oxc"],
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "no-restricted-imports": ["error", {
+      "patterns": [{
+        "group": ["**/game/*", "!**/game/index", "!**/game/index.ts"],
+        "message": "Import game logic only from src/game/index.ts. See CODING_STANDARDS.md."
+      }]
+    }]
+  },
+  "overrides": [
+    {
+      "files": ["src/game/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "regex": "^(react|react-dom)(/|$)|^\\.\\./",
+            "message": "Game logic must not import React or anything outside src/game/. See CODING_STANDARDS.md."
+          }]
+        }],
+        "no-restricted-globals": [
+          "error",
+          "window", "document", "navigator", "localStorage", "sessionStorage",
+          "setTimeout", "setInterval", "requestAnimationFrame", "queueMicrotask",
+          "performance", "Date", "AudioContext", "Audio", "crypto"
+        ],
+        "no-restricted-properties": ["error", {
+          "object": "Math",
+          "property": "random",
+          "message": "Pass in the random source. See CODING_STANDARDS.md."
+        }]
+      }
+    }
+  ]
 }
